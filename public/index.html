@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lighter Liquidation Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Lighter Liquidation Dashboard</h1>
+            <div class="status-indicator">
+                <span id="connectionStatus" class="status-dot disconnected"></span>
+                <span id="statusText">Connecting...</span>
+            </div>
+        </header>
+
+        <div class="liquidation-history">
+            <h2>Recent Liquidations</h2>
+            <div class="history-container">
+                <div class="liquidation-list" id="liquidationList">
+                    <div class="no-data">No liquidations yet...</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Liquidated (24h)</h3>
+                <div class="stat-value" id="totalLiquidated">$0.00</div>
+            </div>
+            <div class="stat-card">
+                <h3>Revenue Collected (24h)</h3>
+                <div class="stat-value" id="revenue">$0.00</div>
+            </div>
+            <div class="stat-card">
+                <h3>Liquidation Count (24h)</h3>
+                <div class="stat-value" id="liquidationCount">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>All-Time Total</h3>
+                <div class="stat-value" id="allTimeTotal">$0.00</div>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <h2>Liquidation Timeline</h2>
+            <div class="timeline-chart" id="timelineChart">
+                <div class="no-data">Waiting for data...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
